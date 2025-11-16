@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สัดส่วนความรับผิดทางละเมิด (งานก่อสร้าง)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js Data Labels Plugin (for showing percentages on the chart) -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #F4F7F6;
+            color: #333;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Sarabun', sans-serif;
+            font-weight: 700;
+            color: #0B2C5B;
+        }
+        .material-card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 280px;
+            max-height: 300px;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 300px;
+                max-height: 350px;
+            }
+        }
+        .flow-step {
+            background-color: #ffffff;
+            border: 2px solid #1B4B8A;
+            color: #0B2C5B;
+            border-radius: 0.5rem;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            flex-grow: 1;
+            min-width: 180px;
+        }
+        .flow-arrow {
+            font-size: 2.5rem;
+            color: #1B4B8A;
+            font-weight: 700;
+            margin: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-10 md:mb-16">
+            <h1 class="text-3xl md:text-5xl font-bold mb-3">สัดส่วนความรับผิดทางละเมิด (งานก่อสร้าง)</h1>
+            <p class="text-lg md:text-xl text-gray-600">
+                สรุปแนวทางตามหนังสือกระทรวงการคลัง ด่วนที่สุด ที่ กค 0406.210.66 (ลงวันที่ 25 กันยายน 2550)
+            </p>
+        </header>
+
+        <main>
+            <section id="principles" class="mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">4 หลักการสำคัญ</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <div class="material-card">
+                        <div class="text-4xl mb-3">🧑‍⚖️</div>
+                        <h3 class="text-xl font-semibold mb-2">1. "จงใจ" หรือ "ประมาทเลินเล่ออย่างร้ายแรง"</h3>
+                        <p class="text-gray-700">เจ้าหน้าที่จะรับผิดต่อเมื่อการกระทำนั้นเกิดจากความจงใจ หรือประมาทเลินเล่ออย่างร้ายแรงเท่านั้น</p>
+                    </div>
+                    
+                    <div class="material-card">
+                        <div class="text-4xl mb-3">🤝</div>
+                        <h3 class="text-xl font-semibold mb-2">2. "ไม่ใช้หลักลูกหนี้ร่วม"</h3>
+                        <p class="text-gray-700">หากมีผู้เกี่ยวข้องหลายคน เจ้าหน้าที่แต่ละคนจะรับผิด "เฉพาะส่วนของตนเท่านั้น" จะไม่นำหลักลูกหนี้ร่วมมาใช้</p>
+                    </div>
+
+                    <div class="material-card">
+                        <div class="text-4xl mb-3">🏢</div>
+                        <h3 class="text-xl font-semibold mb-2">3. "หักความผิดของหน่วยงาน"</h3>
+                        <p class="text-gray-700">หากความเสียหายเกิดจาก "ความบกพร่องของหน่วยงาน" หรือระบบงานส่วนรวม ต้องนำส่วนนี้มาหักออกไปก่อน</p>
+                    </div>
+
+                    <div class="material-card">
+                        <div class="text-4xl mb-3">⚖️</div>
+                        <h3 class="text-xl font-semibold mb-2">4. "คำนึงถึงความเป็นธรรม"</h3>
+                        <p class="text-gray-700">การเรียกให้ชดใช้ จะคำนึงถึง "ระดับความร้ายแรง" และ "ความเป็นธรรม" ไม่จำเป็นต้องเรียกให้ชดใช้เต็มจำนวน</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="process-flow" class="mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">ภาพรวมขั้นตอนและจุดที่เกิดความรับผิด</h2>
+                <div class="flex flex-col md:flex-row justify-center items-center md:space-x-4 space-y-4 md:space-y-0 w-full overflow-x-auto p-4">
+                    <div class="flow-step">1. จัดซื้อจัดจ้าง<br>(กำหนดราคา/พิจารณาผล)</div>
+                    <div class="flow-arrow transform rotate-90 md:rotate-0">➔</div>
+                    <div class="flow-step">2. ควบคุมงาน<br>และตรวจการจ้าง</div>
+                    <div class="flow-arrow transform rotate-90 md:rotate-0">➔</div>
+                    <div class="flow-step">3. บริหารสัญญา<br>(การเรียกค่าปรับ)</div>
+                </div>
+                <p class="text-center text-gray-600 mt-4">นี่คือ 3 ขั้นตอนหลักในงานก่อสร้างที่แนวทางฯ ได้กำหนดสัดส่วนความรับผิดไว้</p>
+            </section>
+
+
+            <section id="liability-charts" class="mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">สัดส่วนความรับผิดในขั้นตอนต่างๆ</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                    <div class="material-card">
+                        <h3 class="text-xl font-semibold text-center mb-4">กรณี: กำหนดราคากลางสูงเกินไป (เช่น ใช้ Factor F ผิด)</h3>
+                        <div class="chart-container">
+                            <canvas id="chartPrice"></canvas>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-4 text-center">
+                            แสดงสัดส่วนความรับผิดเมื่อการกำหนดราคากลางสูงกว่าความเป็นจริง ซึ่งมักเกิดจากการใช้ Factor F ไม่ถูกต้อง
+                        </p>
+                    </div>
+                    
+                    <div class="material-card">
+                        <h3 class="text-xl font-semibold text-center mb-4">กรณี: ไม่เลือกผู้เสนอราคาต่ำสุด (โดยไม่มีเหตุผล)</h3>
+                        <div class="chart-container">
+                            <canvas id="chartBid"></canvas>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-4 text-center">
+                            สัดส่วนความรับผิดในกรณีที่คณะกรรมการพิจารณาผล ไม่เลือกผู้เสนอราคาต่ำสุดโดยไม่มีเหตุผลอันสมควร
+                        </p>
+                    </div>
+
+                    <div class="material-card">
+                        <h3 class="text-xl font-semibold text-center mb-4">กรณี: งานก่อสร้างไม่ตรงตามแบบรูปและรายการ</h3>
+                        <div class="chart-container">
+                            <canvas id="chartSpec"></canvas>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-4 text-center">
+                            สัดส่วนความรับผิดเมื่อมีการตรวจรับงานก่อสร้างที่เสร็จสิ้นแล้ว แต่พบว่าไม่เป็นไปตามแบบรูปและรายการที่กำหนด
+                        </p>
+                    </div>
+
+                    <div class="material-card">
+                        <h3 class="text-xl font-semibold text-center mb-4">กรณี: ไม่เรียกค่าปรับ (กรณีผู้รับจ้างส่งงานล่าช้า)</h3>
+                        <div class="chart-container">
+                            <canvas id="chartFine"></canvas>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-4 text-center">
+                            สัดส่วนความรับผิดเมื่อหน่วยงานไม่เรียกเก็บค่าปรับจากผู้รับจ้างที่ส่งมอบงานล่าช้ากว่าที่สัญญากำหนด
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="key-notes" class="mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">ข้อสังเกตเพิ่มเติม</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    <div class="material-card bg-blue-50 border border-blue-200">
+                        <h3 class="text-xl font-semibold mb-2 text-blue-800">1. การรับผิดของ "คณะกรรมการ"</h3>
+                        <p class="text-gray-700">ในกรณีที่ "คณะกรรมการ" ชุดใดต้องรับผิดร่วมกัน ให้แบ่งสัดส่วนความรับผิดในกลุ่มนั้น "คนละส่วนเท่าๆ กัน"</p>
+                    </div>
+                    <div class="material-card bg-yellow-50 border border-yellow-200">
+                        <h3 class="text-xl font-semibold mb-2 text-yellow-800">2. "เป็นเพียงแนวทาง"</h3>
+                        <p class="text-gray-700">สัดส่วนความรับผิดที่แสดงนี้ เป็นเพียง "แนวทาง" เบื้องต้นเท่านั้น จะถูกปรับเปลี่ยนตามข้อเท็จจริงที่พิจารณา</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 py-6 border-t border-gray-300">
+            <p class="text-sm text-gray-600">
+                แหล่งที่มา: แนวทางตามหนังสือกระทรวงการคลัง ด่วนที่สุด ที่ กค 0406.210.66 (ลงวันที่ 25 กันยายน 2550)
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        window.onload = function() {
+
+            const chartColors = ['#E74C3C', '#F7B733', '#0A98B6', '#1B4B8A'];
+
+            const tooltipTitleCallback = {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            };
+            
+            const defaultChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: tooltipTitleCallback,
+                        bodyFont: {
+                            family: 'Sarabun'
+                        },
+                        titleFont: {
+                            family: 'Sarabun'
+                        }
+                    },
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                family: 'Sarabun',
+                                size: 14
+                            }
+                        }
+                    },
+                    datalabels: {
+                        color: '#fff',
+                        textAlign: 'center',
+                        font: {
+                            weight: 'bold',
+                            size: 14,
+                            family: 'Sarabun'
+                        },
+                        formatter: (value, context) => {
+                            // Display the value followed by a percentage sign
+                            return value + '%'; 
+                        }
+                    }
+                }
+            };
+
+            function wrapLabel(label) {
+                if (label.length > 16) {
+                    if (label === 'คณะกรรมการกำหนดราคากลาง') return ['คณะกรรมการ', 'กำหนดราคากลาง'];
+                    if (label === 'คณะกรรมการเปิดซอง/พิจารณาผล') return ['คณะกรรมการเปิดซอง/', 'พิจารณาผล'];
+                    if (label === 'ผู้บังคับบัญชา/ผู้อนุมัติ') return ['ผู้บังคับบัญชา/', 'ผู้อนุมัติ'];
+                    if (label === 'คณะกรรมการตรวจการจ้าง') return ['คณะกรรมการ', 'ตรวจการจ้าง'];
+                    if (label === 'คณะกรรมการตรวจการจ้าง/รับ') return ['คณะกรรมการ', 'ตรวจการจ้าง/รับ'];
+                }
+                return label;
+            }
+
+            const chartPriceCtx = document.getElementById('chartPrice').getContext('2d');
+            const chartPriceData = {
+                labels: [
+                    'คณะกรรมการกำหนดราคากลาง', 
+                    'ฝ่ายพัสดุ (ตรวจสอบ/เสนอ)', 
+                    'ผู้บังคับบัญชา/ผู้อนุมัติ'
+                ].map(wrapLabel),
+                datasets: [{
+                    label: 'สัดส่วนความรับผิด',
+                    data: [70, 15, 15],
+                    backgroundColor: chartColors.slice(0, 3)
+                }]
+            };
+            new Chart(chartPriceCtx, {
+                type: 'doughnut',
+                data: chartPriceData,
+                options: defaultChartOptions,
+                plugins: [ChartDataLabels] // Register the plugin
+            });
+
+            const chartBidCtx = document.getElementById('chartBid').getContext('2d');
+            const chartBidData = {
+                labels: [
+                    'คณะกรรมการเปิดซอง/พิจารณาผล', 
+                    'ฝ่ายพัสดุ (ตรวจสอบ/เสนอ)', 
+                    'ผู้บังคับบัญชา/ผู้อนุมัติ'
+                ].map(wrapLabel),
+                datasets: [{
+                    label: 'สัดส่วนความรับผิด',
+                    data: [60, 15, 25],
+                    backgroundColor: chartColors.slice(0, 3)
+                }]
+            };
+            new Chart(chartBidCtx, {
+                type: 'doughnut',
+                data: chartBidData,
+                options: defaultChartOptions,
+                plugins: [ChartDataLabels]
+            });
+
+            const chartSpecCtx = document.getElementById('chartSpec').getContext('2d');
+            const chartSpecData = {
+                labels: [
+                    'ผู้ควบคุมงาน', 
+                    'คณะกรรมการตรวจการจ้าง', 
+                    'ผู้บังคับบัญชา/ผู้อนุมัติ'
+                ].map(wrapLabel),
+                datasets: [{
+                    label: 'สัดส่วนความรับผิด',
+                    data: [50, 30, 20],
+                    backgroundColor: chartColors.slice(0, 3)
+                }]
+            };
+            new Chart(chartSpecCtx, {
+                type: 'doughnut',
+                data: chartSpecData,
+                options: defaultChartOptions,
+                plugins: [ChartDataLabels]
+            });
+
+            const chartFineCtx = document.getElementById('chartFine').getContext('2d');
+            const chartFineData = {
+                labels: [
+                    'คณะกรรมการตรวจการจ้าง/รับ', 
+                    'ฝ่ายพัสดุ (รวบรวม/เสนอ)', 
+                    'ผู้บังคับบัญชา/ผู้อนุมัติ'
+                ].map(wrapLabel),
+                datasets: [{
+                    label: 'สัดส่วนความรับผิด',
+                    data: [70, 10, 20],
+                    backgroundColor: chartColors.slice(0, 3)
+                }]
+            };
+            new Chart(chartFineCtx, {
+                type: 'doughnut',
+                data: chartFineData,
+                options: defaultChartOptions,
+                plugins: [ChartDataLabels]
+            });
+        };
+    </script>
+</body>
+</html>
